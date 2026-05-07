@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jada Creative Studio | Lagos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .heading { font-family: 'Playfair Display', serif; }
+
+    body {
+  margin: 0;
+}
+.container {
+  padding: 0;
+  box-sizing: border-box;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #151f28;
+}
+
+.card-body {
+  width: 70%;
+  max-width: 800px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.25rem;
+  transition: all 400ms;
+}
+
+.card {
+  flex: 1;
+  height: 100%;
+  transition: all 400ms;
+  cursor: pointer;
+}
+.card > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card {
+  flex: 1;
+  height: 100%;
+  transition: all 400ms;
+  cursor: pointer;
+}
+.card:nth-child(odd) {
+  translate: 0 -20px;
+}
+.card:nth-child(even) {
+  translate: 0 20px;
+}
+.container:hover .card:not(:hover) {
+  filter: grayscale(100%);
+}
+.card:hover {
+  flex: 3;
+}
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900">
+
+  <!-- Navbar -->
+  <nav class="bg-white sticky top-0 z-50 border-b">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-black rounded-2xl flex items-center justify-center text-white text-2xl font-bold">J</div>
+        <span class="text-2xl font-semibold tracking-tight heading">Jada Studio</span>
+      </div>
+      <div class="hidden md:flex gap-10 font-medium">
+        <a href="#work" class="px-6 py-3 bg-black text-white rounded-3xl hover:bg-amber-600 transition">Work</a>
+        <a href="https://kasuwa360.com" class="px-6 py-3 bg-black text-white rounded-3xl hover:bg-amber-600 transition" target="_blank">Kasuwa 360</a>
+        <a href="#services" class="px-6 py-3 bg-black text-white rounded-3xl hover:bg-amber-600 transition">Services</a>
+        <a href="#about" class="px-6 py-3 bg-black text-white rounded-3xl hover:bg-amber-600 transition">About</a>
+        <a href="#contact"class="px-6 py-3 bg-black text-white rounded-3xl hover:bg-amber-600 transition">Contact</a>
+        <a href="admin.html" class="px-6 py-3 bg-black text-white rounded-3xl hover:bg-amber-600 transition">Admin</a>
+      </div>
+      <a href="#contact" class="px-8 py-4 bg-black text-white rounded-3xl hover:bg-amber-600 transition">Start Project</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen bg-black text-white flex items-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1015/2000/1200')] bg-cover opacity-40"></div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <h1 class="heading text-6xl md:text-7xl lg:text-8xl font-semibold leading-none tracking-tighter mb-6">
+        Design that<br>speaks louder
+      </h1>
+      <p class="text-2xl text-zinc-300 max-w-2xl">A Gombe-based creative studio crafting bold brands and unforgettable digital experiences.</p>
+      <div class="mt-12 flex gap-6">
+        <a href="#work" class="px-10 py-5 bg-white text-black rounded-3xl font-semibold text-lg">View Our Work</a>
+        <a href="#contact" class="px-10 py-5 border border-white rounded-3xl text-lg">Let's Create</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+<section id="services" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <h2 class="heading text-5xl font-semibold mb-4">Our Services</h2>
+      <p class="text-zinc-600 max-w-2xl mx-auto">
+        We deliver exceptional creative solutions tailored to your brand's unique vision.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+      
+      <!-- Service 1 -->
+      <div class="group bg-white border border-zinc-100 rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+        <div class="h-64 overflow-hidden">
+          <img src="https://picsum.photos/id/1015/800/600" 
+               alt="Brand Identity" 
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        </div>
+        <div class="p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center">
+              <i class="fas fa-palette text-xl"></i>
+            </div>
+            <h3 class="text-2xl font-semibold">Brand Identity</h3>
+          </div>
+          <p class="text-zinc-600">
+            Logo design, visual identity systems, brand guidelines, typography, and color strategy that captures your essence.
+          </p>
+          <a href="#" class="mt-6 inline-flex items-center text-amber-600 hover:text-amber-700 font-medium">
+            Learn more <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="group bg-white border border-zinc-100 rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+        <div class="h-64 overflow-hidden">
+          <img src="https://picsum.photos/id/201/800/600" 
+               alt="Website Design" 
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        </div>
+        <div class="p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center">
+              <i class="fas fa-globe text-xl"></i>
+            </div>
+            <h3 class="text-2xl font-semibold">Digital Experiences</h3>
+          </div>
+          <p class="text-zinc-600">
+            Modern website design, landing pages, web applications, and interactive digital experiences that convert.
+          </p>
+          <a href="#" class="mt-6 inline-flex items-center text-amber-600 hover:text-amber-700 font-medium">
+            Learn more <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="group bg-white border border-zinc-100 rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+        <div class="h-64 overflow-hidden">
+          <img src="https://picsum.photos/id/237/800/600" 
+               alt="Photography" 
+               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        </div>
+        <div class="p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center">
+              <i class="fas fa-camera text-xl"></i>
+            </div>
+            <h3 class="text-2xl font-semibold">Photography &amp; Content</h3>
+          </div>
+          <p class="text-zinc-600">
+            Commercial photography, product shoots, lifestyle content, videography, and social media campaigns.
+          </p>
+          <a href="#" class="mt-6 inline-flex items-center text-amber-600 hover:text-amber-700 font-medium">
+            Learn more <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="container">
+    <div class="container">
+  <div class="card-body">
+    <div class="card">
+      <img src="c:\Users\Adzumr\Pictures\Jada's Creative Studio\28e58941-d7da-4011-b9dc-edf831b6738f.png" />
+    </div>
+    <div class="card">
+      <img src="c:\Users\Adzumr\Pictures\Jada's Creative Studio\Estate.png" />
+    </div>
+    <div class="card">
+      <img src="c:\Users\Adzumr\Pictures\Jada's Creative Studio\JCS.png" />
+    </div>
+    <div class="card">
+      <img src="c:\Users\Adzumr\Pictures\Jada's Creative Studio\kasuwa promo.png" />
+    </div>
+    <div class="card">
+      <img src="c:\Users\Adzumr\Pictures\Jada's Creative Studio\My logo.png" />
+    </div>
+  </div>
+</div>
+</div>
+
+
+
+  <!-- Portfolio -->
+  <section id="work" class="py-24 bg-zinc-900 text-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="heading text-5xl font-semibold mb-12 text-center">Selected Works</h2>
+      <div id="projectsContainer" class="grid md:grid-cols-2 gap-10"></div>
+    </div>
+  </section>
+
+  
+
+  <!-- About -->
+  <section id="about" class="py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="heading text-5xl font-semibold mb-8">We are Jada</h2>
+      <p class="text-xl text-zinc-600 leading-relaxed">
+        Founded in Gombe, we blend African creativity with global design standards. 
+        Our mission is to help visionary brands tell powerful stories through thoughtful design.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 bg-black text-white">
+    <div class="max-w-2xl mx-auto px-6">
+      <h2 class="heading text-5xl font-semibold text-center mb-10">Start Your Project</h2>
+      <form id="contactForm" class="space-y-8">
+        <input type="text" id="name" placeholder="Your Name" required class="w-full bg-zinc-900 border border-zinc-700 rounded-3xl px-8 py-6">
+        <input type="email" id="email" placeholder="Email Address" required class="w-full bg-zinc-900 border border-zinc-700 rounded-3xl px-8 py-6">
+        <select id="service" class="w-full bg-zinc-900 border border-zinc-700 rounded-3xl px-8 py-6">
+          <option value="">Select Service</option>
+          <option>Logos </option>
+          <option> Flyers</option>
+          <option>Branding</option>
+          <option>Other</option>
+        </select>
+        <textarea id="message" rows="6" placeholder="Tell us about your project..." required class="w-full bg-zinc-900 border border-zinc-700 rounded-3xl px-8 py-6"></textarea>
+        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-500 py-6 rounded-3xl text-lg font-semibold transition">
+          Send Message
+        </button>
+      </form>
+      <div id="formMessage" class="mt-6 text-center"></div>
+    </div>
+  </section>
+
+  <footer class="bg-zinc-950 text-zinc-500 py-12 text-center">
+    <p>© 2026 Jada Creative Studio • Gombe, Nigeria</p>
+  </footer>
+
+  <script>
+    async function loadProjects() {
+      const res = await fetch('/api/projects');
+      const projects = await res.json();
+      const container = document.getElementById('projectsContainer');
+      container.innerHTML = '';
+
+      projects.forEach(p => {
+        const card = document.createElement('div');
+        card.className = "group bg-zinc-800 rounded-3xl overflow-hidden";
+        card.innerHTML = `
+          <img src="${p.image}" class="w-full h-80 object-cover transition group-hover:scale-105">
+          <div class="p-8">
+            <p class="text-amber-500 text-sm">${p.client || p.category} • ${p.year}</p>
+            <h3 class="text-2xl font-semibold mt-2">${p.title}</h3>
+            <p class="text-zinc-400 mt-3">${p.description}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        service: document.getElementById('service').value,
+        message: document.getElementById('message').value
+      };
+
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+      document.getElementById('formMessage').innerHTML = `<p class="text-green-500">${result.message}</p>`;
+      if (result.success) e.target.reset();
+    });
+
+    window.onload = loadProjects;
+  </script>
+</body>
+</html>

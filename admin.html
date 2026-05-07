@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Jada Creative Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .heading { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+  <div class="max-w-7xl mx-auto p-8">
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-12">
+      <div>
+        <h1 class="heading text-4xl font-semibold">Jada Studio Admin</h1>
+        <p class="text-zinc-400">Manage Portfolio Projects</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="toggleDarkMode()" class="p-4 bg-zinc-900 rounded-2xl hover:bg-zinc-800 transition">
+          <i class="fas fa-sun text-xl"></i>
+        </button>
+        <a href="index.html" 
+           class="flex items-center gap-3 px-6 py-4 bg-white text-black rounded-3xl font-medium hover:bg-amber-500 transition">
+          ← Back to Website
+        </a>
+      </div>
+    </div>
+
+    <!-- Add / Edit Project Form -->
+    <div class="bg-zinc-900 rounded-3xl p-8 mb-12 border border-zinc-800">
+      <h2 class="text-2xl font-semibold mb-6" id="formTitle">Add New Project</h2>
+      
+      <form id="projectForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="md:col-span-2">
+          <label class="block text-sm mb-2 text-zinc-400">Project Title</label>
+          <input type="text" id="title" required
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div>
+          <label class="block text-sm mb-2 text-zinc-400">Client</label>
+          <input type="text" id="client" placeholder="e.g. Nourish Skin" 
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div>
+          <label class="block text-sm mb-2 text-zinc-400">Category / Year</label>
+          <input type="text" id="category" placeholder="Brand Identity" required
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div>
+          <label class="block text-sm mb-2 text-zinc-400">Year</label>
+          <input type="text" id="year" placeholder="2025" required
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm mb-2 text-zinc-400">Image URL</label>
+          <input type="url" id="image" required placeholder="https://..." 
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm mb-2 text-zinc-400">Project Link (optional)</label>
+          <input type="url" id="link" placeholder="Live project URL"
+                 class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-sm mb-2 text-zinc-400">Description</label>
+          <textarea id="description" rows="5" required
+                    class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div class="md:col-span-2 flex gap-4">
+          <button type="submit" id="submitBtn"
+                  class="flex-1 bg-amber-600 hover:bg-amber-500 py-5 rounded-2xl font-semibold transition">
+            Add Project
+          </button>
+          <button type="button" onclick="resetForm()" 
+                  class="px-10 py-5 border border-zinc-700 hover:bg-zinc-800 rounded-2xl transition">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Projects List -->
+    <h2 class="text-2xl font-semibold mb-6">All Projects</h2>
+    <div id="projectsList" class="grid md:grid-cols-2 gap-8"></div>
+  </div>
+
+  <script>
+    let editingId = null;
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    async function loadProjects() {
+      const res = await fetch('/api/projects');
+      const projects = await res.json();
+      const container = document.getElementById('projectsList');
+      container.innerHTML = '';
+
+      projects.forEach(project => {
+        const card = document.createElement('div');
+        card.className = "bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden";
+        card.innerHTML = `
+          <img src="${project.image}" alt="${project.title}" class="w-full h-56 object-cover">
+          <div class="p-6">
+            <div class="flex justify-between">
+              <div>
+                <h3 class="font-semibold text-lg">${project.title}</h3>
+                <p class="text-amber-500 text-sm">${project.client || project.category} • ${project.year}</p>
+              </div>
+              <div class="flex gap-3">
+                <button onclick="editProject(${project.id})" class="text-blue-400 hover:text-blue-300">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button onclick="deleteProject(${project.id})" class="text-red-400 hover:text-red-300">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-zinc-400 text-sm mt-4 line-clamp-3">${project.description}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function deleteProject(id) {
+      if (confirm('Are you sure you want to delete this project?')) {
+        await fetch(`/api/projects/${id}`, { method: 'DELETE' });
+        loadProjects();
+      }
+    }
+
+    window.editProject = async function(id) {
+      const res = await fetch('/api/projects');
+      const projects = await res.json();
+      const project = projects.find(p => p.id === id);
+
+      if (project) {
+        editingId = id;
+        document.getElementById('formTitle').textContent = 'Edit Project';
+        document.getElementById('submitBtn').textContent = 'Update Project';
+
+        document.getElementById('title').value = project.title;
+        document.getElementById('client').value = project.client || '';
+        document.getElementById('category').value = project.category || '';
+        document.getElementById('year').value = project.year;
+        document.getElementById('image').value = project.image;
+        document.getElementById('link').value = project.link || '';
+        document.getElementById('description').value = project.description;
+      }
+    };
+
+    function resetForm() {
+      editingId = null;
+      document.getElementById('projectForm').reset();
+      document.getElementById('formTitle').textContent = 'Add New Project';
+      document.getElementById('submitBtn').textContent = 'Add Project';
+    }
+
+    // Form Submit
+    document.getElementById('projectForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const projectData = {
+        title: document.getElementById('title').value,
+        client: document.getElementById('client').value,
+        category: document.getElementById('category').value,
+        year: document.getElementById('year').value,
+        image: document.getElementById('image').value,
+        link: document.getElementById('link').value,
+        description: document.getElementById('description').value
+      };
+
+      if (editingId) {
+        await fetch(`/api/projects/${editingId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(projectData)
+        });
+      } else {
+        await fetch('/api/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(projectData)
+        });
+      }
+
+      resetForm();
+      loadProjects();
+    });
+
+    // Initialize
+    window.onload
